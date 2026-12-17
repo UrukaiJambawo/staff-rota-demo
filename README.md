@@ -6,7 +6,7 @@ A workforce scheduling tool developed using Microsoft Excel and TypeScript throu
 
 Originally developed to manage a team of 27 employees, the tool allows managers to generate rotas for a configurable date range while accounting for individual availability, contractual working hours, staffing requirements and fair shift distribution.
 
-The tool reduced rota preparation time from several weeks to a matter of hours, with all scheduling requirements configurable directly through Excel.
+The tool reduced rota preparation time from several weeks to a matter of hours, allowing managers to configure scheduling periods, employee availability and daily staffing requirements directly through Excel.
 
 ## Rota Preview
 
