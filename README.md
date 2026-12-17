@@ -107,3 +107,82 @@ The algorithm uses weighted penalties to encourage a fair distribution of shifts
 If the scheduling algorithm cannot produce a rota that satisfies all mandatory constraints, the generation process stops and retains the existing rota.
 
 A dedicated issues report identifies scheduling conflicts, allowing managers to review staffing requirements and employee availability before attempting generation again.
+
+## Algorithm and Optimisation Methodology
+
+The scheduling engine is implemented in TypeScript using Microsoft Office Scripts. It combines a Minimum Cost Maximum Flow algorithm with weighted penalties, candidate selection and constraint validation to generate staff rotas.
+
+### Minimum Cost Maximum Flow
+
+The standard shift allocation process is modelled as a network flow problem. Employees, available working days and staffing requirements are represented as interconnected nodes within a directed graph.
+
+The network consists of five layers:
+
+1. Source node representing the supply of available shift allocations.
+2. Employee nodes representing individual weekly working requirements.
+3. Employee availability nodes representing eligible working days.
+4. Site nodes representing daily staffing requirements at each location.
+5. Sink node representing completed shift allocations.
+
+Each connection within the network has an associated capacity and cost. Capacities restrict the number of assignments permitted, while costs influence which eligible assignments are preferred.
+
+The algorithm repeatedly identifies the lowest cost available path through the network until the required number of shifts has been allocated or no further valid path exists.
+
+Reverse connections allow previously selected assignments to be reconsidered when alternative allocations improve the overall solution.
+
+### Weighted Cost Function
+
+The algorithm assigns numerical costs to potential shift allocations using historical scheduling data from the generated period.
+
+The following weights are applied during standard shift allocation.
+
+* A reward of 1000 for satisfying mandatory employee and site minimum requirements.
+* A penalty of 20 for each previous Saturday allocation when considering another Saturday.
+* A penalty of 20 for each previous Sunday allocation when considering another Sunday.
+* A penalty of 5 for each previous weekend allocation when considering additional weekend work.
+* A weight of 8 applied to the change in the absolute difference between individual site allocations.
+
+These weights encourage the algorithm to distribute shifts fairly while prioritising mandatory staffing requirements.
+
+Mandatory requirements are independently validated before the generated schedule is accepted.
+
+### Special Scheduling Requirements
+
+Trips, open days and organisational closures introduce additional constraints that require separate allocation procedures.
+
+Trip assignments use a recursive search to evaluate eligible combinations of employees. Candidate teams are assessed against remaining staffing capacity, availability and contractual working requirements.
+
+Open days use a dedicated allocation procedure to distribute employees between sites and shift types.
+
+Closure periods use a separate credit and cover allocation process to distinguish between physical working hours and credited contractual hours.
+
+### Sequential Weekly Optimisation
+
+The scheduling period is processed one week at a time. Cumulative allocation statistics are maintained throughout the generation process to inform subsequent scheduling decisions.
+
+These include:
+
+* Total shifts worked at each site.
+* Saturday and Sunday allocations.
+* Weekend workload.
+* Previous trip assignments.
+* Closure cover assignments.
+* Consecutive credited working days.
+
+This allows previous scheduling decisions to influence future allocations throughout the selected period.
+
+### Solution Validation
+
+Each generated week undergoes a series of validation checks before the final rota is written to Excel.
+
+The validation process checks contractual hours, staffing requirements, individual availability, duplicate assignments and consecutive working days.
+
+If any mandatory requirement is violated, the generation process stops and records the issue while preserving the existing rota.
+
+### Limitations
+
+The algorithm optimises standard shift allocation within individual weeks. As subsequent weeks depend on previous scheduling decisions, the approach does not guarantee a globally optimal solution across the entire scheduling period.
+
+Special scheduling requirements also use dedicated allocation procedures with bounded search limits.
+
+The relative importance of each fairness objective is determined by manually configured numerical weights.
