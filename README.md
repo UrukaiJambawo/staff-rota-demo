@@ -75,3 +75,35 @@ The tool generates a summary of individual staff allocations, allowing managers 
 * Saturday and Sunday shift totals.
 * Bank holiday and closure cover.
 * Open day duties.
+
+## Scheduling Constraints
+
+The scheduling algorithm incorporates hard and soft constraints to balance operational requirements, contractual obligations and fairness across the workforce.
+
+### Hard Constraints
+
+The following conditions must be satisfied before a generated rota is accepted.
+
+* Each employee must receive exactly 15 credited hours per week.
+* Employees cannot be assigned multiple physical shifts on the same day.
+* Standard shifts, trips and closure cover must respect individual availability and site restrictions.
+* Daily staffing levels must remain within the specified minimum and maximum requirements for each site on standard days and closure days.
+* Employees cannot exceed four consecutive credited working days, including across weekly boundaries.
+* Open days require full team participation with a predefined allocation across both sites.
+* Trips require exactly four employees, with two allocated to each site, working from 08:00 to 18:00.
+
+### Soft Constraints
+
+The algorithm uses weighted penalties to encourage a fair distribution of shifts across the scheduling period.
+
+* Balance the number of shifts worked at each site.
+* Distribute Saturday and Sunday shifts fairly across eligible employees.
+* Minimise repeated weekend allocations.
+* Balance participation in organised trips.
+* Distribute bank holiday and closure cover fairly.
+
+### Conflict Management
+
+If the scheduling algorithm cannot produce a rota that satisfies all mandatory constraints, the generation process stops and retains the existing rota.
+
+A dedicated issues report identifies scheduling conflicts, allowing managers to review staffing requirements and employee availability before attempting generation again.
