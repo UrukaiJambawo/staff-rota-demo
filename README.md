@@ -210,3 +210,54 @@ The algorithm optimises standard shift allocation within individual weeks. As su
 Special scheduling requirements also use dedicated allocation procedures with bounded search limits.
 
 The relative importance of each fairness objective is determined by manually configured numerical weights.
+
+## Installation and Usage
+
+### Requirements
+
+* Microsoft Excel with Office Scripts enabled.
+* Access to the Automate tab within Excel.
+* The Excel demonstration workbook and TypeScript source code provided in this repository.
+
+### Installation
+
+1. Download the demonstration workbook and open it in Excel.
+2. Open the TypeScript source file provided in this repository and copy its contents.
+3. Navigate to the Automate tab in Excel.
+4. Select New Script and Create in Code Editor.
+5. Replace the default code with the copied TypeScript code.
+6. Save the script as Generate Rota.
+
+### Configuring the Rota
+
+The workbook contains several worksheets that control the scheduling process.
+
+* **Rota Settings** allows users to specify the scheduling period.
+* **Weekly Availability** records recurring availability and site restrictions using colour coded cells.
+* **Specific Unavailability** records individual exceptions for particular dates.
+* **Requirement inputs** defines daily staffing requirements, special events and cover arrangements.
+* **Shift requirements** automatically retrieves and validates staffing requirements for the selected period.
+
+Scheduling periods must begin on a Monday and end on a Sunday.
+
+### Generating a Rota
+
+1. Select the required scheduling period.
+2. Configure employee availability and staffing requirements.
+3. Confirm that the date and staffing validation checks have passed.
+4. Open the Automate tab and run the saved script.
+5. Review the generated rota and accompanying reports.
+
+### Output Worksheets
+
+* **Rota View** displays the generated schedule with colour coded site allocations.
+* **Rota Summary** provides individual workload statistics and allocation breakdowns.
+* **Rota Issues** reports scheduling conflicts and validation errors.
+
+### Demonstration Data
+
+The workbook includes a completed example using 27 fictional employees across two operational sites.
+
+Users can explore the existing schedule without running the script.
+
+No additional programming libraries or external software installations are required.
