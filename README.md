@@ -8,6 +8,15 @@ Originally developed to manage a team of 27 employees, the tool allows managers 
 
 The tool reduced rota preparation time from several weeks to a matter of hours, with all scheduling requirements configurable directly through Excel.
 
+## Rota Preview
+
+![Generated Staff Rota](rota-view.png)
+
+Example of a generated two week rota for 27 employees across two operational sites.
+
+🟧 City  🟦 Village
+
+All employee data is fictional for demonstration purposes.
 ## Business Problem
 
 Manually preparing staff rotas involved balancing several competing requirements. Employees had individual availability restrictions and contractual working hours, while each site required sufficient staffing throughout the week.
