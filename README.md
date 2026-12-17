@@ -84,7 +84,22 @@ The tool generates a summary of individual staff allocations, allowing managers 
 * Saturday and Sunday shift totals.
 * Bank holiday and closure cover.
 * Open day duties.
+### Rota Summary Preview
 
+![Staff Rota Summary](rota-summary.png)
+
+The following results were generated using a fictional team of 27 employees over a two week scheduling period.
+
+### Demonstration Results
+
+* 162 shifts allocated across two operational sites.
+* 810 working hours scheduled.
+* 100% of employees allocated their required 30 hours.
+* 15 of 27 employees received an equal distribution of shifts across both sites.
+* No employee received more than two weekend shifts.
+* No employee had a difference greater than two shifts between sites.
+
+The summary allows managers to assess workload distribution, identify potential imbalances and verify individual working hours before publishing the rota.
 ## Scheduling Constraints
 
 The scheduling algorithm incorporates hard and soft constraints to balance operational requirements, contractual obligations and fairness across the workforce.
